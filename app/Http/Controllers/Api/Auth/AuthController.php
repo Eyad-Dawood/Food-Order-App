@@ -62,9 +62,10 @@ class AuthController extends Controller
 
         /** @var \App\Models\User $user */
         $user = $guard->getLastAttempted();
+        $token = $guard->login($user);
 
         return $this->respondWithToken($guard,
-        $guard->login($user),
+        $token,
         $guard->user());
     }
 

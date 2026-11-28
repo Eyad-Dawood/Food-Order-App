@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\CustomerAddressController;
 use App\Http\Controllers\Api\RestaurantController;
 
 Route::prefix('auth')->group(function () {
+    
     Route::post('register/customer', [AuthController::class, 'registerCustomer']);
     Route::post('register/restaurant_manager', [AuthController::class, 'registerRestaurant_Manager']);
     Route::post('login', [AuthController::class, 'login']);
@@ -21,6 +22,7 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:api')->group(function () {
 
     // Admin only routes
+
     Route::middleware(['role:'.UserRole::ADMIN->value])->group(function () {
         
         Route::post('register/admin', [AuthController::class, 'registerAdmin']); 
